@@ -23,3 +23,7 @@ TinyGDB是一个运行在x86_64架构上的简单调试器，而本文档阐述�
 - [ELF 格式](http://refspecs.linuxbase.org/elf/elf.pdf)
 - [dwarf 标准](http://www.dwarfstd.org/)
 - [英特尔® 64 位和 IA-32 架构开发人员手册](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/64-ia-32-architectures-software-developer-manual-325462.html)
+
+## 项目成员和贡献者
+
+- qianyi.lh <liuhuan1992@gmail.com/root@0xffffff.org>
