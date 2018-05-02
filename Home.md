@@ -26,4 +26,4 @@ TinyGDB是一个运行在x86_64架构上的简单调试器，而本文档阐述�
 
 ## 项目成员和贡献者
 
-- qianyi.lh <liuhuan1992@gmail.com/root@0xffffff.org>
+- `hurley25 <liuhuan1992@gmail.com>`
