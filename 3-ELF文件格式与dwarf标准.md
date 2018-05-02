@@ -1,6 +1,6 @@
 ### ELF文件格式
 
-ELF(Executable and Linkable Format, 可执行链接文件格式)是Linux平台下的一种可执行文件格式。
+ELF(Executable and Linkable Format, 可执行链接文件格式)是Linux平台下的一种可执行文件格式，也是事实上的标准格式。
 
 ![ELF格式](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-1.jpg)
 
