@@ -5,3 +5,16 @@
 进程在现代的操作系统中是一个很重要也很核心的抽象概念。进程的抽象除了操作系统本身，也需要所处的硬件架构提供硬件级别的抽象和隔离的机制来辅助实现。具体到调试器的实现，本文章主要关注内存的抽象和进程切换的实现。
 
 ## 线性地址空间
+
+在一个进程的视角来看，在其运行的上下文中，只有自己和操作系统在使用整个内存资源，这也是现代操作系统对内存资源做出的抽象。
+
+![线性地址空间](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/2-1.png)
+
+如上图（图片来源见图片标记的出处），分别是32-bit和64-bit操作系统中进程视角的内存线性地址空间的布局。略过32-bit不说，64bit的线性地址空间中间是存在一个“空洞”的。因为目前是用不到这么大编址空间的，避免浪费都是48-bit的地址总线宽度（甚至有些较低端的CPU还会被进一步偷工减料），而高位的16-bit要么扩展为全0，要么扩展为全1. 这样就形成了两个地址段，即0x0000000000000000~0x00007FFFFFFFFFFF和0xFFFF800000000000~0xFFFFFFFFFFFFFFFF这两个各64TB的地址空间。很自然的，高地址段作为内核使用的地址区间，低地址段为应用程序使用的地址区间。
+
+在Linux系统下执行`cat /proc/cpuinfo | grep 'address sizes'`可以查看系统的CPU地址线宽带，输出类似：
+```shell
+qianyi.lh@centos7-docker ~ $ cat /proc/cpuinfo | grep 'address sizes'
+address sizes	: 46 bits physical, 48 bits virtual
+```
+普通的PC上输出的physical很可能只有可怜的36-bit，但这并不影响后续的讨论，无非是可用的地址范围更小，地址中间的“空洞”更大罢了。
