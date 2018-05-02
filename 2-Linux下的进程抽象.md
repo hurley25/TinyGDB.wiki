@@ -10,11 +10,15 @@
 
 ![线性地址空间](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/2-1.png)
 
-如上图（图片来源见图片标记的出处），分别是32-bit和64-bit操作系统中进程视角的内存线性地址空间的布局。略过32-bit不说，64bit的线性地址空间中间是存在一个“空洞”的。因为目前是用不到这么大编址空间的，避免浪费都是48-bit的地址总线宽度（甚至有些较低端的CPU还会被进一步偷工减料），而高位的16-bit要么扩展为全0，要么扩展为全1. 这样就形成了两个地址段，即0x0000000000000000~0x00007FFFFFFFFFFF和0xFFFF800000000000~0xFFFFFFFFFFFFFFFF这两个各64TB的地址空间。很自然的，高地址段作为内核使用的地址区间，低地址段为应用程序使用的地址区间。
+如上图（图片来源见图片标记的出处），分别是32-bit和64-bit操作系统中进程视角的内存线性地址空间的布局。略过32-bit不说，64bit的线性地址空间中间是存在一个“空洞”的。因为目前是用不到这么大编址空间的，避免浪费都是48-bit的地址总线宽度（甚至有些较低端的CPU还会被进一步偷工减料），而高位的16-bit要么扩展为全0，要么扩展为全1（规范要求任何虚拟地址的第48至63位的最高有效16位必须和第47位一致）。这样就形成了两个地址段，即`0x0000000000000000 ~ 0x00007FFFFFFFFFFF`和`0xFFFF800000000000 ~ 0xFFFFFFFFFFFFFFFF`这两个各64TB的地址空间。很自然的，高地址段作为内核使用的地址区间，低地址段为应用程序使用的地址区间。
 
 在Linux系统下执行`cat /proc/cpuinfo | grep 'address sizes'`可以查看系统的CPU地址线宽带，输出类似：
+
 ```shell
-qianyi.lh@centos7-docker ~ $ cat /proc/cpuinfo | grep 'address sizes'
-address sizes	: 46 bits physical, 48 bits virtual
+root@082caa3dfb1d ~ $ cat /proc/cpuinfo | grep 'address sizes'
+address sizes	: 39 bits physical, 48 bits virtual
 ```
-普通的PC上输出的physical很可能只有可怜的36-bit，但这并不影响后续的讨论，无非是可用的地址范围更小，地址中间的“空洞”更大罢了。
+
+普通的PC上输出的physical很可能只有可怜的36 bits，但这并不影响后续的讨论。无非是可用的地址范围更小，地址中间的“空洞”更大罢了。
+
+那么这个抽象的原理是什么？实际的物理地址空间是怎么被隐藏起来的？这个抽象的线性地址空间怎么和物理内存对应起来的？是不是有个对应表之类的东西。
