@@ -8,8 +8,8 @@ ELF(Executable and Linkable Format, 可执行链接文件格式)是Linux平台�
 
 上个章节介绍了虚拟地址空间的低端地址是应用程序使用的，ELF被加载后，代码段、数据段以及堆栈便在这个空间里分配，如下图所示：
 
-![ELF内存布局](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-2.jpg)
+![ELF内存布局](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-2.png)
 
 再细节一点就是下面这个图：
 
-![ELF内存布局细节](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-3.jpg)
+![ELF内存布局细节](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-3.png)
