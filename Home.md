@@ -11,7 +11,7 @@ TinyGDB是一个运行在x86_64架构上的简单调试器，而本文档阐述�
 - [1 调试器原理概述](https://github.com/hurley25/TinyGDB/wiki/1-调试器原理概述)
 - [2 Linux下的进程抽象](https://github.com/hurley25/TinyGDB/wiki/2-Linux下的进程抽象)
 - [3 ELF文件格式与DWARF调试格式](https://github.com/hurley25/TinyGDB/wiki/3-ELF文件格式与DWARF调试格式)
-- [4 Linux内核与Intel提供的相关调试机制]
+- [4 Linux内核与Intel提供的相关调试机制](https://github.com/hurley25/TinyGDB/wiki/4-Linux内核与Intel提供的相关调试机制)
 - [5 调试器雏形的实现]
 - [6 调试断点的实现]
 - [7 高级调试器功能]
