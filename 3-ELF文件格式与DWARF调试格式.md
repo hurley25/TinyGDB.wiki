@@ -184,7 +184,7 @@ main:
 
 DWARF是面向ELF文件的一种较新的调试信息格式，其弥补了STAB格式（另一种调试信息格式）中的一些缺陷。调试信息存储在对象文件的各个部分中，是可执行程序与源代码之间关系的简单表示。DWARF的详细说明可以参阅参考文献中的相关资料。
 
-使用`gcc -c code.c`生成的目标文件用`readelf -a code.o`看到的信息是这样(节选)：
+使用`gcc -c code.c && readelf -a code.o`看到的部分信息是这样(不直接编译出可执行文件是避免链接进去的CRT代码干扰)：
 
 ```shell
 ELF Header:
@@ -241,4 +241,18 @@ Symbol table '.symtab' contains 11 entries:
      9: 0000000000000000   240 FUNC    GLOBAL DEFAULT    1 main
     10: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND printf
 ```
-可以看到
+
+对比下`gcc -g -c code.c && readelf -a code.o`的结果可以看到，目标文件多了8个节(section)：
+
+```shell
+.debug_info
+.rela.debug_info
+.debug_abbrev
+.debug_aranges
+.rela.debug_arang
+.debug_line
+.rela.debug_line
+.debug_str
+```
+
+这些多出来的节便是和源代码相关的调试信息了。这里不进行具体的格式分析，毕竟一堆结构体贴出来实在无趣。如果你想更进一步探索这些细节的话，请自行检索相关资料。
