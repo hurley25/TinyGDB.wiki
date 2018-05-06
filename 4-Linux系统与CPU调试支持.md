@@ -12,35 +12,43 @@ long ptrace(enum __ptrace_request request, pid_t pid, void *addr, void *data);
 其中 request 参数是要执行的请求类型，这个类型决定后面几个参数是否需要传入有意义的值，request 的主要取值和含义有：
 
 ```
-PTRACE_TRACEME     ——
-PTRACE_PEEKTEXT    ——
-PTRACE_PEEKDATA    ——
-PTRACE_PEEKUSER    ——
-PTRACE_POKETEXT    ——
-PTRACE_POKEDATA    ——
-PTRACE_POKEUSER    ——
-PTRACE_CONT        ——
-PTRACE_KILL        ——
-PTRACE_SINGLESTEP  ——
-PTRACE_GETREGS     ——
-PTRACE_SETREGS     ——
-PTRACE_GETFPREGS   ——
-PTRACE_SETFPREGS   ——
-PTRACE_ATTACH      ——
-PTRACE_DETACH      ——
-PTRACE_GETFPXREGS  ——
-PTRACE_SETFPXREGS  ——
-PTRACE_SYSCALL     ——
-PTRACE_SETOPTIONS  ——
-PTRACE_GETEVENTMSG ——
-PTRACE_GETSIGINFO  ——
-PTRACE_SETSIGINFO  ——
-PTRACE_GETREGSET   ——
-PTRACE_SETREGSET   ——
-PTRACE_SEIZE       ——
-PTRACE_INTERRUPT   ——
-PTRACE_LISTEN      ——
-PTRACE_PEEKSIGINFO ——
-PTRACE_GETSIGMASK  ——
-PTRACE_SETSIGMASK  ——
+PTRACE_TRACEME     ——  表示这个进程要被其父进程跟踪, 忽略 pid, addr, data 参数, 如: ptrace(PTRACE_TRACEME, 0, 0, 0) 
+PTRACE_PEEKTEXT    ——  从addr指向的地址读取一个word(4字节)返回, 忽略 data 参数
+PTRACE_PEEKDATA    ——  等同PTRACE_PEEKTEXT，因为Linux并未区分代码(TEXT)地址空间和数据(DATA)地址空间，
+PTRACE_POKETEXT    ——  往内存地址中写入一个字节
+PTRACE_POKEDATA    ——  往内存地址中写入一个字节
+PTRACE_CONT        ——  继续执行
+PTRACE_KILL        ——  结束子进程，使其退出
+PTRACE_SINGLESTEP  ——  设置单步执行标志
+PTRACE_GETREGS     ——  读取寄存器值
+PTRACE_SETREGS     ——  设置寄存器值
+PTRACE_GETFPREGS   ——  读取浮点寄存器
+PTRACE_SETFPREGS   ——  设置浮点寄存器
+PTRACE_ATTACH      ——  跟踪指定 pid 的进程(要有权限)
+PTRACE_DETACH      ——  结束跟踪
+PTRACE_SYSCALL     ——  在每次执行系统调用前和执行系统调用后停下来
+... ...
 ```
+
+其他的参数可以`man 2 ptrace`查看，这里不在赘述。不过需要留意的是一些错误判断:
+
+```
+RETURN VALUE
+  On success, the PTRACE_PEEK* requests return the requested data (but see NOTES), while other requests return zero.
+  On  error,  all  requests  return  -1, and errno is set appropriately.  Since the value returned by a successful PTRACE_PEEK* request may be -1, the caller must clear errno before the call, and then check it afterward to determine whether or not an error occurred.
+```
+
+`PTRACE_PEEK*`系列的操作有点反人类，我觉得这个设计就有问题，干嘛忽略`data`参数又拿返回值表示。要么是历史包袱，要么就是扯淡的设计。
+
+### CPU调试支持
+
+Intel CPU 提供的调试相关的机制有：
+
+- 陷阱指令 
+- 单步指令 
+- 调试寄存器与断点检测
+- 任务切换时的自陷
+
+这里只介绍后续要用到的陷阱指令INT3(0xCC)。调试器会在被调试程序添加断点的指令位置保存原先的指令，覆盖写入INT3指令(0xCC)，然后继续执行被调试程序，当被调试进程执行INT3指令会导致CPU产生一个异常，暂停执行并由异常处理机制会通知到内核，继而通知到调试器进行下一步的处理。陷阱指令除了INT3(0xCC)还有INT4(0xCD)。如果你在windows操作系统下使用Visual Studio写过代码的话，也许你已经见过INT3了，只是你没有认出来。
+
+还记得`printf`打印字符串出来的一堆"烫烫烫"吗？原因其实很简单，我在[知乎](https://www.zhihu.com/question/31791545/answer/60965858)上回答过的。
