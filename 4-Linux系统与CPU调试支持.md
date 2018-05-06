@@ -12,11 +12,11 @@ long ptrace(enum __ptrace_request request, pid_t pid, void *addr, void *data);
 其中 request 参数是要执行的请求类型，这个类型决定后面几个参数是否需要传入有意义的值，request 的主要取值和含义有：
 
 ```
-PTRACE_TRACEME     ——  表示这个进程要被其父进程跟踪, 忽略 pid, addr, data 参数, 如: ptrace(PTRACE_TRACEME, 0, 0, 0) 
+PTRACE_TRACEME     ——  表示这个进程要被其父进程跟踪, 忽略 pid, addr, data 参数
 PTRACE_PEEKTEXT    ——  从addr指向的地址读取一个word(4字节)返回, 忽略 data 参数
-PTRACE_PEEKDATA    ——  等同PTRACE_PEEKTEXT，因为Linux并未区分代码(TEXT)地址空间和数据(DATA)地址空间，
-PTRACE_POKETEXT    ——  往内存地址中写入一个字节
-PTRACE_POKEDATA    ——  往内存地址中写入一个字节
+PTRACE_PEEKDATA    ——  等同 PTRACE_PEEKTEXT，Linux未区分代码和数据地址空间
+PTRACE_POKETEXT    ——  往内存地址中写入一个word
+PTRACE_POKEDATA    ——  等同 PTRACE_POKETEXT, Linux未区分代码和数据地址空间
 PTRACE_CONT        ——  继续执行
 PTRACE_KILL        ——  结束子进程，使其退出
 PTRACE_SINGLESTEP  ——  设置单步执行标志
