@@ -47,6 +47,6 @@ Intel CPU 提供的调试相关的机制有：
 - 调试寄存器与断点检测
 - 任务切换时的自陷
 
-这里只介绍后续要用到的陷阱指令INT3(0xCC)。调试器会在被调试程序添加断点的指令位置保存原先的指令，覆盖写入INT3指令(0xCC)，然后继续执行被调试程序，当被调试进程执行INT3指令会导致CPU产生一个异常(#BP)，暂停执行并由异常处理机制会通知到内核，继而通知到调试器进行下一步的处理。陷阱指令除了INT3(0xCC)还有INT4(0xCD)。如果你在windows操作系统下使用Visual Studio写过代码的话，也许你已经见过INT3了，只是你没有认出来。
+《Intel® 64 and IA-32 Architectures Software Developer’s Manual》Volume 3: System Programming Guide 的第17章 DEBUG, BRANCH PROFILE, TSC, AND RESOURCE MONITORING FEATURES 详细介绍了调试相关的机制和原理，本着暂时用不到的东西就不要提的原则，这里只介绍后续要用到的陷阱指令INT3(0xCC)。调试器会在被调试程序添加断点的指令位置保存原先的指令，覆盖写入INT3指令(0xCC)，然后继续执行被调试程序，当被调试进程执行INT3指令会导致CPU产生一个异常(#BP)，暂停执行并由异常处理机制会通知到内核，继而通知到调试器进行下一步的处理。陷阱指令除了INT3(0xCC)还有INT4(0xCD)。如果你在windows操作系统下使用Visual Studio写过代码的话，也许你已经见过INT3了，只是你没有认出来。
 
 还记得`printf`打印字符串出来的一堆"烫烫烫"吗？原因其实很简单，我在[知乎](https://www.zhihu.com/question/31791545/answer/60965858)上回答过的。
