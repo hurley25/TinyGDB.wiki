@@ -2,17 +2,17 @@
 
 ELF(Executable and Linkable Format, 可执行链接文件格式)是Linux平台下的一种可执行文件格式，也是事实上的标准格式。可执行文件格式是操作系统ABI(Application Binary Interface, 应用程序二进制接口)的一部分，[GNU Binutils(GNU Binary Utilities)](https://www.gnu.org/software/binutils/binutils.html)软件包里包含了一系列生成、解析和处理ELF文件的命令行工具。这里并不打算详细的介绍这个工具包以及完整的ELF文件格式的定义，请善用搜索引擎。
 
-![ELF格式](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-1.png)
+![ELF格式](https://raw.githubusercontent.com/hurley25/TinyGDB/master/doc/imgs/3-1.png)
 
 如上图所示，这是一个ELF格式的简单示意图。左边是链接器的视角，ELF文件由若干个节(section)组成。右边是加载器的视角，这些节被习惯性称之为段(segment)。其实很多资料里节和段有时候也混用，这里理解说的是什么东西就行。
 
 上个章节介绍了虚拟地址空间的低端地址区间是应用程序使用的，一个ELF文件被加载后，代码段、数据段以及堆栈便在这个空间里分配，如下图所示：
 
-![ELF内存布局](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-2.png)
+![ELF内存布局](https://raw.githubusercontent.com/hurley25/TinyGDB/master/doc/imgs/3-2.png)
 
 再细节一点就是下面这个图：
 
-![ELF内存布局细节](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/3-3.png)
+![ELF内存布局细节](https://raw.githubusercontent.com/hurley25/TinyGDB/master/doc/imgs/3-3.png)
 
 实际上一个小程序载入后，自身的地址区间也只有很少的部分被真实的映射到物理地址了，而大多数都是“空洞”。下面看一个例子：
 
