@@ -8,7 +8,7 @@
 
 在一个进程的视角来看，在其运行的上下文中，只有自己和操作系统在使用整个计算机的内存资源，这也是现代操作系统对内存资源做出的抽象。
 
-![线性地址空间](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/2-1.png)
+![线性地址空间](https://raw.githubusercontent.com/hurley25/TinyGDB/master/doc/imgs/2-1.png)
 
 如上图（图片来源见图片标记的出处），分别是32-bit和64-bit操作系统中进程视角的内存线性地址空间的布局。略过32-bit不说，64bit的线性地址空间中间是存在一个“空洞”的。因为目前是用不到这么大编址空间的，避免浪费都是48-bit的地址总线宽度（甚至有些较低端的CPU还会被进一步偷工减料），而高位的16-bit要么扩展为全0，要么扩展为全1（规范要求任何虚拟地址的第48至63位的最高有效16位必须和第47位一致）。这样就形成了两个地址段，即`0x0000000000000000 ~ 0x00007FFFFFFFFFFF`和`0xFFFF800000000000 ~ 0xFFFFFFFFFFFFFFFF`这两个各64TB的地址空间。很自然的，高地址段作为内核使用的地址区间，低地址段为应用程序使用的地址区间。
 
@@ -31,7 +31,7 @@ address sizes	: 39 bits physical, 48 bits virtual
 
 虚拟地址经过CPU内部的MMU(Memory Management Unit, 内存管理单元)的处理之后，就得到了物理地址。这个处理过程其实就是查个表，检查个地址权限什么的。显然不可能是一个字节的虚拟地址到一个字节的物理地址这么映射的。因为表示这个映射关系都不只占用一个字节了，不可能这么奢侈的。主流的页表大都是默认选择4KB为映射单位映射的（当然有其他更大的尺寸，这里不讨论）。即实际的设计是划分地址空间为页，然后一个虚拟地址页对应一个物理地址页，那么这个页表长什么样子？
 
-![4级页表](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/2-2.png)
+![4级页表](https://raw.githubusercontent.com/hurley25/TinyGDB/master/doc/imgs/2-2.png)
 
 上图是Intel文档中的4级页表插图，也是64-bit目前标准的分页方式（其实这里感觉我应该贴AMD的文档，但是Intel的文档就在手边就直接拿来截图了）。具体这个分级页表是怎么分级的也不讨论，因为相关的文档到处都是。有兴趣也可以看我以前写的内核demo的文档，虽然是32-bit的3级页表，但是原理是一样的。
 
@@ -43,7 +43,7 @@ address sizes	: 39 bits physical, 48 bits virtual
 
 接下来看权限隔离。当执行权限交给CPU之后，当前CPU核心上将直接执行应用程序的代码。如果这个应用程序恶意的读取和修改内核地址空间的数据怎么办？页表上是可以设置权限位，但是页表也被这个应用程序改了怎么办？所以单纯的页机制是不够的，还需要CPU对执行的代码进行分级，不同级别的代码允许执行的CPU指令集合是不一样的。如题，Intel将代码的执行级别划分为ring0~rong3等级别（考虑到虚拟化的话，这里会稍微复杂一点。但是，作为入门文档，肯定不会考虑的）。
 
-![特权级](https://raw.githubusercontent.com/hurley25/TinyGDB/master/docs/imgs/2-3.png)
+![特权级](https://raw.githubusercontent.com/hurley25/TinyGDB/master/doc/imgs/2-3.png)
 
 操作系统在计算机启动的时候接管一切，自身处于ring0级别，之后创建的普通应用程序都执行在ring3级别。而这个级别只能降级无法自行升级，这就限制了应用程序的提权和执行特权指令（有安全风险的指令）。如果这个应用程序调用特权指令，就会被CPU拒绝并产生一个异常，将执行权重新交给操作系统，让操作系统来裁决这个不守规矩的应用程序。
 
