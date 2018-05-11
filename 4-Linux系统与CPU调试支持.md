@@ -33,7 +33,7 @@ PTRACE_SYSCALL     ——  在每次执行系统调用前和执行系统调用�
 其他的参数可以`man 2 ptrace`查看，这里不在赘述。不过需要留意的是错误判断:
 
 > On success, the PTRACE_PEEK* requests return the requested data (but see NOTES), while other requests return zero.
-
+>
 > On error,  all  requests  return  -1, and errno is set appropriately.  Since the value returned by a successful PTRACE_PEEK* request may be -1, the caller must clear errno before the call, and then check it afterward to determine whether or not an error occurred.
 
 `PTRACE_PEEK*`系列的操作有点反人类，我觉得这个设计就有问题，干嘛忽略`data`参数又拿返回值表示。要么是历史包袱，要么就是扯淡的设计。
